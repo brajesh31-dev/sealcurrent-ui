@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/sealcurrent-ui-ink-dilution",
+  "version": "1.0.0",
+  "description": "Change the water fraction and compare concentric ink separation in a paper well.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/sealcurrent-ui.git",
+    "directory": "ink-dilution"
+  },
+  "homepage": "https://brajesh31-dev.github.io/sealcurrent-ui/ink-dilution/",
+  "exports": {
+    ".": "./ink-dilution.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "ink-dilution.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
