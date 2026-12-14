@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 490" role="img" aria-labelledby="title desc">
+  <title id="title">Sealcurrent UI — eight instruments for a print atelier</title><desc id="desc">A jade-colored carved block hovers above an abstract vermilion proof. Woven silk lines and overlapping color layers border the lettering.</desc>
+  <defs>
+    <linearGradient id="ground" x2=".86" y2="1"><stop stop-color="#3b5346"/><stop offset=".52" stop-color="#223830"/><stop offset="1" stop-color="#15282b"/></linearGradient>
+    <linearGradient id="green" x2=".42" y2="1"><stop stop-color="#d9ce95"/><stop offset=".36" stop-color="#9bac82"/><stop offset=".71" stop-color="#528478"/><stop offset="1" stop-color="#375b57"/></linearGradient>
+    <linearGradient id="front" x2=".62" y2="1"><stop stop-color="#b3b48a"/><stop offset=".38" stop-color="#6c9a82"/><stop offset="1" stop-color="#365e61"/></linearGradient>
+    <linearGradient id="paper" x2=".9" y2="1"><stop stop-color="#f5dbab"/><stop offset="1" stop-color="#b89667"/></linearGradient>
+    <linearGradient id="lac" x2=".5" y2=".86"><stop stop-color="#d26753"/><stop offset=".8" stop-color="#9d393f"/><stop offset="1" stop-color="#863446"/></linearGradient>
+    <pattern id="warp" width="8" height="11" patternUnits="userSpaceOnUse"><path d="M1 0v11m4-11v11M0 2h8M0 8h8" stroke="#dec894" stroke-width=".56" opacity=".45"/></pattern>
+    <pattern id="pulp" width="10" height="8" patternUnits="userSpaceOnUse"><path d="M0 2 9 0M2 7l5-1" stroke="#755949" stroke-opacity=".29" stroke-width=".65"/></pattern>
+    <radialGradient id="cast"><stop stop-color="#16292b" stop-opacity=".87"/><stop offset="1" stop-color="#253032" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect x="2" y="2" width="1136" height="486" rx="24" fill="url(#ground)" stroke="#a98f5d" stroke-width="2"/>
+  <rect x="19" y="19" width="1102" height="452" rx="15" fill="none" stroke="#d2b780" stroke-opacity=".41"/>
+  <path d="M44 79V45h64m926 0h64v34M44 411v34h64m926 0h64v-34" stroke="#e2c58b" fill="none" opacity=".72"/>
+  <rect x="33" y="33" width="26" height="423" fill="url(#warp)" opacity=".35"/>
+  <g font-family="system-ui,sans-serif" fill="#e7cc96">
+    <text x="87" y="110" font-size="14" font-weight="600" letter-spacing="5">THE PRINT ATELIER / SC 01–08</text>
+    <text x="87" y="343" fill="#e6dfcb" font-size="22">Stone meets paper. Color stays.</text>
+    <text x="87" y="398" font-size="15" letter-spacing="2">8 STANDALONE WEB COMPONENTS</text>
+  </g>
+  <g fill="#f2e6cd" font-family="Georgia,'Times New Roman',serif"><text x="82" y="216" font-size="87" letter-spacing="-4">Sealcurrent</text><text x="83" y="289" font-size="70" letter-spacing="-4">UI</text></g>
+  <g transform="translate(570 58)">
+    <path d="M28 88 447 53l51 288-443 45Z" fill="url(#warp)" stroke="#9f9f75"/>
+    <path d="M47 222 431 175l24 147L81 375Z" fill="url(#paper)" stroke="#e7bd86"/>
+    <path d="M47 222 431 175l24 147L81 375Z" fill="url(#pulp)"/>
+    <g opacity=".82"><path d="M102 287c59-69 133-81 180-39-27 57-109 77-180 39Z" fill="#548571"/><path d="M153 283c51-72 128-87 178-40-23 53-104 73-178 40Z" fill="#ad5047"/></g>
+    <path d="m295 248 101-14 10 75-103 17z" fill="url(#lac)" stroke="#a54e48" stroke-width="2"/>
+    <path d="m311 262 55-8 3 9-33 5 3 12 38-5 2 9-41 7 3 12 44-7" fill="none" stroke="#eccb9f" stroke-width="5"/>
+    <path d="m316 271 3 24 8-1-3-27m47-5 12-2 4 29" fill="none" stroke="#f2d0a1" stroke-width="2.4"/>
+    <ellipse cx="282" cy="231" rx="139" ry="48" fill="url(#cast)" opacity=".82"/>
+    <path d="m129 72 153-37 116 51-162 42z" fill="url(#green)" stroke="#e0cd9a" stroke-width="1.75"/>
+    <path d="m129 72 107 56v91l-107-61z" fill="#4b7569" stroke="#aac39b"/>
+    <path d="m236 128 162-42v86l-162 47z" fill="url(#front)" stroke="#b7c39a"/>
+    <path d="m138 79 101 48 150-37m-139 47 141-38m-135 108 133-39" fill="none" stroke="#dfddaa" stroke-opacity=".62"/>
+    <path d="m158 76 117-30 91 40-124 32z" fill="none" stroke="#537b67" stroke-width="2"/>
+    <path d="m201 80 63-14 31 13-34 10 45 20m-72-33 18 13-28 7" fill="none" stroke="#42705e" stroke-width="2.75"/>
+    <path d="M38 110V85h25m397-34 32-3 4 30M60 350l5 38 27-4m380-67 5 38-34 4" fill="none" stroke="#e2c58c" stroke-width="1.4" stroke-opacity=".8"/>
+  </g>
+</svg>
