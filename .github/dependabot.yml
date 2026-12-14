@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directories:
+      - /
+      - /seal-impression
+      - /ink-dilution
+      - /silk-tension
+      - /layer-proof
+      - /burnish-traverse
+      - /stone-cradle
+      - /grain-loupe
+      - /paste-gate
+    schedule:
+      interval: weekly
