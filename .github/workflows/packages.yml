@@ -1,0 +1,79 @@
+name: Publish verified Sealcurrent packages
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Stable GitHub release tag
+        required: true
+        type: string
+      security_reviewed:
+        description: Confirm dependency and security queues were reviewed
+        required: true
+        default: false
+        type: boolean
+permissions:
+  actions: read
+  contents: read
+  issues: read
+  pull-requests: read
+  packages: write
+concurrency:
+  group: sealcurrent-package-publishing
+  cancel-in-progress: false
+jobs:
+  github-packages:
+    if: github.ref == 'refs/heads/main' && inputs.security_reviewed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.14.0
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+          package-manager-cache: false
+      - name: Verify stable release, empty queues, exact checks and Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          gh release view "$RELEASE_TAG" --json isDraft,isPrerelease,tagName --jq '. | select(.isDraft == false and .isPrerelease == false) | .tagName' | grep -Fx "$RELEASE_TAG"
+          sha=$(git rev-parse "refs/tags/$RELEASE_TAG^{}")
+          [[ "$sha" == "$GITHUB_SHA" ]]
+          [[ "$(node -p '"v"+require("./package.json").version')" == "$RELEASE_TAG" ]]
+          for workflow in verify.yml pages.yml; do
+            count=$(gh run list --workflow "$workflow" --branch main --commit "$sha" --status success --limit 1 --json databaseId --jq length)
+            [[ "$count" == 1 ]]
+          done
+          queue=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" | jq 'map(length) | add // 0')
+          [[ "$queue" == 0 ]]
+      - run: npm test && npm run test:packages
+      - name: Publish independent packages and verify remote bytes
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          out=$(mktemp -d)
+          registry=https://npm.pkg.github.com
+          for path in . ./seal-impression ./ink-dilution ./silk-tension ./layer-proof ./burnish-traverse ./stone-cradle ./grain-loupe ./paste-gate; do
+            meta=$(npm pack "$path" --json --ignore-scripts --pack-destination "$out")
+            spec=$(jq -r '.[0].name+"@"+.[0].version' <<<"$meta")
+            tarball=$(jq -r '.[0].filename' <<<"$meta")
+            local_integrity=$(jq -r '.[0].integrity' <<<"$meta")
+            if ! npm view "$spec" dist.integrity --registry "$registry" >"$out/integrity" 2>"$out/error" || [[ ! -s "$out/integrity" ]]; then
+              if [[ -s "$out/error" ]] && ! grep -q E404 "$out/error"; then cat "$out/error" >&2; exit 1; fi
+              npm publish "$out/$tarball" --registry "$registry" --ignore-scripts
+              for attempt in 1 2 3 4; do
+                if npm view "$spec" dist.integrity --registry "$registry" >"$out/integrity" && [[ -s "$out/integrity" ]]; then break; fi
+                sleep 4
+              done
+            fi
+            [[ "$(<"$out/integrity")" == "$local_integrity" ]]
+            echo "Verified $spec @ $local_integrity"
+          done
