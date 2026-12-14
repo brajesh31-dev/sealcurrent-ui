@@ -1,0 +1,107 @@
+name: Release verified Sealcurrent UI
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact verified main SHA
+        required: true
+        type: string
+      security_reviewed:
+        description: Confirm the open Dependabot alerts panel was reviewed
+        required: true
+        type: boolean
+        default: false
+permissions:
+  actions: read
+  contents: write
+  issues: read
+  pull-requests: read
+  packages: write
+concurrency:
+  group: sealcurrent-package-publishing
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main' && inputs.security_reviewed
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    env:
+      EXPECTED_SHA: ${{ inputs.expected_sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.14.0
+          registry-url: https://npm.pkg.github.com
+          scope: '@brajesh31-dev'
+          package-manager-cache: false
+      - name: Verify exact source, hosted checks, live Pages, and open queues
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$EXPECTED_SHA" == "$(git rev-parse HEAD)" ]]
+          [[ "$EXPECTED_SHA" == "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')" ]]
+          for q in issues pulls; do
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/$q?state=open&per_page=100" | jq -e 'flatten | length == 0'
+          done
+          for w in verify.yml pages.yml; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$w/runs?head_sha=$EXPECTED_SHA&branch=main&event=push&per_page=10" |
+              jq -e --arg sha "$EXPECTED_SHA" '[.workflow_runs[] | select(.head_sha == $sha)][0].conclusion == "success"'
+          done
+          curl --fail --silent --show-error --retry 3 --location "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/version.json?sha=$EXPECTED_SHA" |
+            jq -e --arg sha "$EXPECTED_SHA" '.sha == $sha'
+          version="$(node -p 'require("./package.json").version')"
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -z "$(git ls-remote --tags origin "refs/tags/v$version")"
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Build and test release candidates
+        run: npm ci --ignore-scripts && npm test && npm run test:packages && npm run build
+      - name: Verify published tarballs and isolated installations
+        shell: bash
+        env:
+          NODE_AUTH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$PWD/release-files"
+          registry=https://npm.pkg.github.com
+          for path in . ./seal-impression ./ink-dilution ./silk-tension ./layer-proof ./burnish-traverse ./stone-cradle ./grain-loupe ./paste-gate; do
+            meta="$(npm pack "$path" --json --ignore-scripts --pack-destination "$PWD/release-files")"
+            name="$(jq -r '.[0].name' <<<"$meta")"
+            actual_version="$(jq -r '.[0].version' <<<"$meta")"
+            tarball="$(jq -r '.[0].filename' <<<"$meta")"
+            expected="$(jq -r '.[0].integrity' <<<"$meta")"
+            [[ "$name" == @brajesh31-dev/sealcurrent-ui* && "$actual_version" == "$VERSION" ]]
+            spec="$name@$VERSION"
+            if ! npm view "$spec" dist.integrity --registry "$registry" >"$RUNNER_TEMP/fold-integrity" 2>"$RUNNER_TEMP/fold-registry"; then
+              grep -q E404 "$RUNNER_TEMP/fold-registry" || { cat "$RUNNER_TEMP/fold-registry" >&2; exit 1; }
+              npm publish "$PWD/release-files/$tarball" --registry "$registry" --ignore-scripts
+              for attempt in 1 2 3 4 5; do
+                if npm view "$spec" dist.integrity --registry "$registry" >"$RUNNER_TEMP/fold-integrity" && [[ -s "$RUNNER_TEMP/fold-integrity" ]]; then break; fi
+                sleep 4
+              done
+            fi
+            [[ "$(<"$RUNNER_TEMP/fold-integrity")" == "$expected" ]]
+            isolated="$(mktemp -d "$RUNNER_TEMP/fold-probe.XXXXXX")"
+            npm install --prefix "$isolated" --registry "$registry" --ignore-scripts --no-audit --no-fund "$spec"
+            jq -e --arg name "$name" --arg version "$VERSION" '.name == $name and .version == $version' "$isolated/node_modules/$name/package.json"
+          done
+          test "$(find release-files -maxdepth 1 -name '*.tgz' | wc -l)" -eq 9
+      - name: Publish release and verify hosted assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          out="$PWD/release-files"
+          (cd dist && zip -qr "$out/sealcurrent-ui-$VERSION-browser.zip" .)
+          (cd "$out" && sha256sum -- *.tgz *.zip > SHA256SUMS && sha256sum --check SHA256SUMS)
+          [[ "$EXPECTED_SHA" == "$(gh api "repos/$GITHUB_REPOSITORY/branches/main" --jq '.commit.sha')" ]]
+          for q in issues pulls; do
+            gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/$q?state=open&per_page=100" | jq -e 'flatten | length == 0'
+          done
+          printf '%s\n' 'Eight standalone controls with original seal, ink, printing, and silk-inspired artwork. Includes the umbrella package, all component tarballs, browser gallery, and checksums.' 'https://brajesh31-dev.github.io/sealcurrent-ui/' > "$RUNNER_TEMP/fold-notes.md"
+          gh release create "v$VERSION" "$out"/*.tgz "$out"/*.zip "$out/SHA256SUMS" --target "$EXPECTED_SHA" --title "Sealcurrent UI v$VERSION" --notes-file "$RUNNER_TEMP/fold-notes.md"
+          gh release view "v$VERSION" --json assets --jq '.assets | length' | grep -Fx 11
+          verified="$(mktemp -d)"
+          gh release download "v$VERSION" --dir "$verified"
+          (cd "$verified" && sha256sum --check SHA256SUMS)
