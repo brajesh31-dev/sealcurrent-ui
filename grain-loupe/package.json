@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/sealcurrent-ui-grain-loupe",
+  "version": "1.0.0",
+  "description": "Move the loupe between mulberry pulp, bamboo pulp and plain silk; inspect separate fiber structures.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/sealcurrent-ui.git",
+    "directory": "grain-loupe"
+  },
+  "homepage": "https://brajesh31-dev.github.io/sealcurrent-ui/grain-loupe/",
+  "exports": {
+    ".": "./grain-loupe.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "grain-loupe.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
