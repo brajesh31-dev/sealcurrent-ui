@@ -1,0 +1,53 @@
+{
+  "name": "@brajesh31-dev/sealcurrent-ui",
+  "version": "1.0.0",
+  "description": "Eight browser-native instruments in an imaginary print atelier: carved stone, color layers, woven threads, and capillary pigment.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/sealcurrent-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/sealcurrent-ui/",
+  "exports": {
+    ".": "./sealcurrent-ui.js",
+    "./seal-impression": "./seal-impression/seal-impression.js",
+    "./ink-dilution": "./ink-dilution/ink-dilution.js",
+    "./silk-tension": "./silk-tension/silk-tension.js",
+    "./layer-proof": "./layer-proof/layer-proof.js",
+    "./burnish-traverse": "./burnish-traverse/burnish-traverse.js",
+    "./stone-cradle": "./stone-cradle/stone-cradle.js",
+    "./grain-loupe": "./grain-loupe/grain-loupe.js",
+    "./paste-gate": "./paste-gate/paste-gate.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "sealcurrent-ui.js",
+    "LICENSE",
+    "README.md",
+    "seal-impression/seal-impression.js",
+    "ink-dilution/ink-dilution.js",
+    "silk-tension/silk-tension.js",
+    "layer-proof/layer-proof.js",
+    "burnish-traverse/burnish-traverse.js",
+    "stone-cradle/stone-cradle.js",
+    "grain-loupe/grain-loupe.js",
+    "paste-gate/paste-gate.js"
+  ],
+  "scripts": {
+    "test": "node --test tests/contracts.test.mjs",
+    "build": "node tools/build.mjs",
+    "test:packages": "node tools/verify-packages.mjs",
+    "test:browser": "node tools/browser-test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}
