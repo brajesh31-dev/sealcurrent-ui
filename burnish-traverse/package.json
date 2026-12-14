@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/sealcurrent-ui-burnish-traverse",
+  "version": "1.0.0",
+  "description": "Advance or reverse a pressure foot; the visible print transfers behind it section by section.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/sealcurrent-ui.git",
+    "directory": "burnish-traverse"
+  },
+  "homepage": "https://brajesh31-dev.github.io/sealcurrent-ui/burnish-traverse/",
+  "exports": {
+    ".": "./burnish-traverse.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "burnish-traverse.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
