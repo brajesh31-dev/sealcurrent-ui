@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/sealcurrent-ui-layer-proof",
+  "version": "1.0.0",
+  "description": "Toggle three individually printed relief layers and inspect how their overlaps build an image.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/sealcurrent-ui.git",
+    "directory": "layer-proof"
+  },
+  "homepage": "https://brajesh31-dev.github.io/sealcurrent-ui/layer-proof/",
+  "exports": {
+    ".": "./layer-proof.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "layer-proof.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
