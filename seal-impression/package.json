@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/sealcurrent-ui-seal-impression",
+  "version": "1.0.0",
+  "description": "Set a carved stone onto paper; a warm contact flash precedes the lasting red impression.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/sealcurrent-ui.git",
+    "directory": "seal-impression"
+  },
+  "homepage": "https://brajesh31-dev.github.io/sealcurrent-ui/seal-impression/",
+  "exports": {
+    ".": "./seal-impression.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "seal-impression.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
