@@ -1,0 +1,14 @@
+# Sealcurrent UI
+
+Eight browser-native instruments in an imaginary print atelier: carved stone, color layers, woven threads, and capillary pigment.
+
+- [Seal Impression](seal-impression/README.md): Set a carved stone onto paper; a warm contact flash precedes the lasting red impression.
+- [Ink Dilution](ink-dilution/README.md): Change the water fraction and compare concentric ink separation in a paper well.
+- [Silk Tension](silk-tension/README.md): Tighten the brace and watch the woven threads settle after the anchor moves.
+- [Layer Proof](layer-proof/README.md): Toggle three individually printed relief layers and inspect how their overlaps build an image.
+- [Burnish Traverse](burnish-traverse/README.md): Advance or reverse a pressure foot; the visible print transfers behind it section by section.
+- [Stone Cradle](stone-cradle/README.md): Turn and tilt a raised stone, exposing independent facets and a moving cast shadow.
+- [Grain Loupe](grain-loupe/README.md): Move the loupe between mulberry pulp, bamboo pulp and plain silk; inspect separate fiber structures.
+- [Paste Gate](paste-gate/README.md): Open a pigment reservoir. The gate clears before the bead gathers and the paper bed darkens.
+- [API](docs/API.md)
+- [Documentation](docs/README.md)
