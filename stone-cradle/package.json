@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/sealcurrent-ui-stone-cradle",
+  "version": "1.0.0",
+  "description": "Turn and tilt a raised stone, exposing independent facets and a moving cast shadow.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/sealcurrent-ui.git",
+    "directory": "stone-cradle"
+  },
+  "homepage": "https://brajesh31-dev.github.io/sealcurrent-ui/stone-cradle/",
+  "exports": {
+    ".": "./stone-cradle.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "stone-cradle.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
