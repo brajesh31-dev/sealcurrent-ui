@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/sealcurrent-ui-paste-gate",
+  "version": "1.0.0",
+  "description": "Open a pigment reservoir. The gate clears before the bead gathers and the paper bed darkens.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/sealcurrent-ui.git",
+    "directory": "paste-gate"
+  },
+  "homepage": "https://brajesh31-dev.github.io/sealcurrent-ui/paste-gate/",
+  "exports": {
+    ".": "./paste-gate.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "paste-gate.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
