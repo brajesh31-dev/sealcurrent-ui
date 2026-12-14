@@ -1,0 +1,53 @@
+name: Deploy Sealcurrent UI
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: sealcurrent-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24.14.0
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm test && npm run test:packages && npm run build
+      - run: CHROME_PATH="$(command -v google-chrome || command -v chromium)" npm run test:browser
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        id: deployment
+      - name: Verify exact deployment
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          for path in '' seal-impression/ ink-dilution/ silk-tension/ layer-proof/ burnish-traverse/ stone-cradle/ grain-loupe/ paste-gate/ llms.txt llm.txt; do
+            curl --fail --silent --show-error --location --retry 4 "${PAGE_URL%/}/$path" -o /dev/null
+          done
+          curl --fail --silent --show-error --location --retry 4 "${PAGE_URL%/}/version.json?sha=$GITHUB_SHA" |
+            node -e 'require("node:assert/strict").equal(JSON.parse(require("node:fs").readFileSync(0,"utf8")).sha,process.env.GITHUB_SHA)'
