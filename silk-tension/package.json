@@ -1,0 +1,29 @@
+{
+  "name": "@brajesh31-dev/sealcurrent-ui-silk-tension",
+  "version": "1.0.0",
+  "description": "Tighten the brace and watch the woven threads settle after the anchor moves.",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/sealcurrent-ui.git",
+    "directory": "silk-tension"
+  },
+  "homepage": "https://brajesh31-dev.github.io/sealcurrent-ui/silk-tension/",
+  "exports": {
+    ".": "./silk-tension.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "silk-tension.js",
+    "LICENSE",
+    "README.md"
+  ]
+}
